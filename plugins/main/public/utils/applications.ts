@@ -520,6 +520,26 @@ export const microsoftGraphAPI = {
     }`,
 };
 
+export const aiTriage = {
+  category: 'wz-category-ai-operations',
+  id: 'ai-triage',
+  title: i18n.translate('wz-app-ai-triage-title', {
+    defaultMessage: 'AI Triage',
+  }),
+  breadcrumbLabel: i18n.translate('wz-app-ai-triage-breadcrumbLabel', {
+    defaultMessage: 'AI Triage',
+  }),
+  description: i18n.translate('wz-app-ai-triage-description', {
+    defaultMessage:
+      'Incidents grouped from related alerts, with an AI verdict and confidence for each.',
+  }),
+  euiIconType: 'machineLearningApp',
+  order: 350,
+  showInOverviewApp: false,
+  showInAgentMenu: false,
+  redirectTo: () => '/ai-triage/',
+};
+
 export const endpointSummary = {
   category: 'wz-category-agents-management',
   id: 'endpoints-summary',
@@ -901,6 +921,7 @@ export const Applications = [
   appSettings,
   about,
   ITHygiene,
+  aiTriage,
 ].sort((a, b) => {
   // Sort applications by order
   if (a.order < b.order) {
@@ -937,6 +958,14 @@ export const Categories = [
     }),
     order: 300,
     euiIconType: 'lensApp',
+  },
+  {
+    id: 'wz-category-ai-operations',
+    label: i18n.translate('wz-app-category-ai-operations', {
+      defaultMessage: 'AI operations',
+    }),
+    order: 350,
+    euiIconType: 'machineLearningApp',
   },
   {
     id: 'wz-category-security-operations',

@@ -22,6 +22,7 @@ import { WzSecurity } from './components/security';
 import $ from 'jquery';
 import NavigationService from './react-services/navigation-service';
 import { SECTIONS } from './sections';
+import { AiTriage } from './components/ai-triage';
 
 export function Application(props) {
   const dispatch = useDispatch();
@@ -99,6 +100,11 @@ export function Application(props) {
           path={`/${SECTIONS.WAZUH_DEV}`}
           exact
           render={props => <ToolsRouter {...props} />}
+        ></Route>
+        <Route
+          path={`/${SECTIONS.AI_TRIAGE}`}
+          exact
+          render={props => <AiTriage {...props} />}
         ></Route>
         <Route
           path={`/${SECTIONS.BLANK_SCREEN}`}
